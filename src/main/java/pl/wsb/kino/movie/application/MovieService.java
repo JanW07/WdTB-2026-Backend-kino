@@ -1,6 +1,6 @@
     package pl.wsb.kino.movie.application;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.wsb.kino.movie.dto.MovieRequestDTO;
@@ -12,10 +12,11 @@ import pl.wsb.kino.movie.repository.MovieRepository;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class MovieService {
 
-    @Autowired private MovieRepository movies;
-    @Autowired private MovieMapper mapper;
+    private final MovieRepository movies;
+    private final MovieMapper mapper;
 
     @Transactional(readOnly = true)
     public List<MovieResponseDTO> findAll() {

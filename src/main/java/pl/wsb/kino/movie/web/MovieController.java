@@ -1,7 +1,7 @@
 package pl.wsb.kino.movie.web;
 
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,10 +19,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/movies")
+@RequiredArgsConstructor
 public class MovieController {
 
-    @Autowired
-    private MovieService service;
+    private final MovieService service;
 
     @GetMapping
     public List<MovieResponseDTO> findAll() {
